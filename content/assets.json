@@ -1,0 +1,404 @@
+[
+  {
+    "url": "https://blog.comma.ai/img/artifacts.mp4",
+    "path": "assets/comma/img/artifacts.mp4",
+    "bytes": 274105,
+    "sha256": "2b6f46840486ee8d027910f939919048d4c614fe4c0f63ebe95b073e0cd7d8fd"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/brake_blur_side_by_side.mp4",
+    "path": "assets/comma/img/bug_stories/brake_blur_side_by_side.mp4",
+    "bytes": 16496556,
+    "sha256": "34af830cc602580e8f9e6b7a8d265c6047491a32231e6755b723d5e0ecb2a2c2"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/double_yellow_tf_model.png",
+    "path": "assets/comma/img/bug_stories/double_yellow_tf_model.png",
+    "bytes": 1513019,
+    "sha256": "2647197a320e3cce8a84245a199e045c2082b215387a033fd997566aa9d94c10"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/double_yellow_tf_model.webp",
+    "path": "assets/comma/img/bug_stories/double_yellow_tf_model.webp",
+    "bytes": 68746,
+    "sha256": "1e157455fe9e1eebc811547735043cd4612c6cbee75269fd6f613007565bb490"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/garbage_orb.png",
+    "path": "assets/comma/img/bug_stories/garbage_orb.png",
+    "bytes": 484548,
+    "sha256": "74fdd26ae92f8d095a85781f3caf86357a795c322d292231e0633b13126028bb"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/garbage_orb.webp",
+    "path": "assets/comma/img/bug_stories/garbage_orb.webp",
+    "bytes": 10398,
+    "sha256": "5885da1f0b66818014e19d1a4f75603c84e84df57a5d816efead6b965f0e54aa"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/hood_reflection_laneline.png",
+    "path": "assets/comma/img/bug_stories/hood_reflection_laneline.png",
+    "bytes": 623631,
+    "sha256": "d14a3b975f674da83e5144c270daa9f183d17ad4bb6c6d9f66bc7ae9037c7433"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/hood_reflection_laneline.webp",
+    "path": "assets/comma/img/bug_stories/hood_reflection_laneline.webp",
+    "bytes": 51814,
+    "sha256": "314aa49ddf793da05e2d8a484957d7a8ab918d5a85a6675204a4f1c413bee816"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/laneline_middle_of_road.png",
+    "path": "assets/comma/img/bug_stories/laneline_middle_of_road.png",
+    "bytes": 2118702,
+    "sha256": "246237bbc42f0244a51cf4a17e19840879716ecbf85ab6c2970a70cdbba92af8"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/laneline_middle_of_road.webp",
+    "path": "assets/comma/img/bug_stories/laneline_middle_of_road.webp",
+    "bytes": 85186,
+    "sha256": "b5903ce456a4fb6e2b3830e6371defafd1fb87799da2d21cc89f1729d9949227"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/padding_border_comparison.png",
+    "path": "assets/comma/img/bug_stories/padding_border_comparison.png",
+    "bytes": 776714,
+    "sha256": "0856338829482eeb26dccdac075f3e0697bb4a666997e5a6a12e030535b096a4"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/padding_border_comparison.webp",
+    "path": "assets/comma/img/bug_stories/padding_border_comparison.webp",
+    "bytes": 24726,
+    "sha256": "285f928d7b07a3051a0ac369bdef747522c99ce207bd8ea02fd8afa111a4df77"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/pitch_accel_baseline_report.png",
+    "path": "assets/comma/img/bug_stories/pitch_accel_baseline_report.png",
+    "bytes": 299622,
+    "sha256": "77d15698d345ea46f4a13d6c12ab10c63c04d99ce063a3724ddf8448e915f3e7"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/pitch_accel_baseline_report.webp",
+    "path": "assets/comma/img/bug_stories/pitch_accel_baseline_report.webp",
+    "bytes": 50074,
+    "sha256": "70a7b50fc6f30c06629e69628b2e1ef77b5b5d6d193a9563441046227ba299d8"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/pitch_accel_coupled_report.png",
+    "path": "assets/comma/img/bug_stories/pitch_accel_coupled_report.png",
+    "bytes": 284760,
+    "sha256": "685ecd9f1a7d171b86c03a364dfb5fb4b24784ad84fb1c20cba8c3610fb34031"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/pitch_accel_coupled_report.webp",
+    "path": "assets/comma/img/bug_stories/pitch_accel_coupled_report.webp",
+    "bytes": 49726,
+    "sha256": "21287b12e25db939ecf02ec43f06e9203380cb9e37d130bba9e1dd22401d8c58"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/pitch_hard_brake_example.mp4",
+    "path": "assets/comma/img/bug_stories/pitch_hard_brake_example.mp4",
+    "bytes": 4844442,
+    "sha256": "17fffb4e4205d14c731247203f5a1b69b0090352b7f85fadcc8d40b63c2d41b8"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/slack_avatars/greg.jpg",
+    "path": "assets/comma/img/bug_stories/slack_avatars/greg.jpg",
+    "bytes": 2732,
+    "sha256": "a07b27835b1437785ea7dd7435100d669c3b0227c5f3e7ff2fecd1d5784e5d46"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/slack_avatars/harald.png",
+    "path": "assets/comma/img/bug_stories/slack_avatars/harald.png",
+    "bytes": 7404,
+    "sha256": "523507bf4466bfa96e037fdf4d2bbc5e2b4096308fae60c2a70879d903d8bbb8"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/slack_avatars/mgraczyk.png",
+    "path": "assets/comma/img/bug_stories/slack_avatars/mgraczyk.png",
+    "bytes": 3747,
+    "sha256": "bfc81d839c5da222be7a52f627e35c9efb12c5cfcd01bfc33fa5f9b04494ab40"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/slack_avatars/riccardo.png",
+    "path": "assets/comma/img/bug_stories/slack_avatars/riccardo.png",
+    "bytes": 8482,
+    "sha256": "d4ea54860ad019c7fab81a3038e3d65165aa0629846047ff012030f355789ee2"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/slack_avatars/weixing.png",
+    "path": "assets/comma/img/bug_stories/slack_avatars/weixing.png",
+    "bytes": 8662,
+    "sha256": "042c6b33825c4deae04306e2bcd320acc7b16bdf8f8dab8d11f8cb85a2909a7d"
+  },
+  {
+    "url": "https://blog.comma.ai/img/bug_stories/slack_avatars/willem.png",
+    "path": "assets/comma/img/bug_stories/slack_avatars/willem.png",
+    "bytes": 7141,
+    "sha256": "1cc54560f96b407f0196028b86235f2c289c016c7fea0ff9d1711bba22e8f7cf"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/air_cooling.jpg",
+    "path": "assets/comma/img/datacenter/air_cooling.jpg",
+    "bytes": 1171271,
+    "sha256": "368e2ac66e15570f7f35562cba734c0f64b2328947d0959a3a2c3647f0a7d638"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/air_cooling.webp",
+    "path": "assets/comma/img/datacenter/air_cooling.webp",
+    "bytes": 594754,
+    "sha256": "f6fe3a0582b6b87ed43a1507a205b80713d3466c8eff90dab7a97874b3c11fe8"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/breakers.jpg",
+    "path": "assets/comma/img/datacenter/breakers.jpg",
+    "bytes": 1732384,
+    "sha256": "152c4ad2ba86160216c3d9d17a851fe9918772e412dba9f8a7f68dc6a8f76bfb"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/breakers.webp",
+    "path": "assets/comma/img/datacenter/breakers.webp",
+    "bytes": 1141252,
+    "sha256": "ab4a115f81e03166592565fca3ab57c409ccfc2e6911cb7b2f2a03447778d1b7"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/mkv_machines.png",
+    "path": "assets/comma/img/datacenter/mkv_machines.png",
+    "bytes": 1391733,
+    "sha256": "7bddeb8a80b74f42e8f9a787ee5da7502fd3f0dbd91bf800f089db8ff0f6db3c"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/mkv_machines.webp",
+    "path": "assets/comma/img/datacenter/mkv_machines.webp",
+    "bytes": 162096,
+    "sha256": "c09a820b7001e705169d743e1ba2828456c600bbcf132e6fc4b4801b529bf32e"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/onpol.png",
+    "path": "assets/comma/img/datacenter/onpol.png",
+    "bytes": 121715,
+    "sha256": "e82892a70f06f6d8f92efba48bdee1f5c06c0177955faed555f7b4c42dedad55"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/onpol.webp",
+    "path": "assets/comma/img/datacenter/onpol.webp",
+    "bytes": 40810,
+    "sha256": "14eec4b3b36f67eece004a2f75f35fd4101d25c0a36fa358a78932abf3a564a4"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/power.png",
+    "path": "assets/comma/img/datacenter/power.png",
+    "bytes": 142366,
+    "sha256": "63608a7b23ab0c59b50e0299d7718f70cb7427c41735646fce5388ef8f31cae5"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/power.webp",
+    "path": "assets/comma/img/datacenter/power.webp",
+    "bytes": 39950,
+    "sha256": "d365e6e1765a981f4c1441176b0c5966422d6de5bfbfe7c474577b49c7575228"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/reporter.png",
+    "path": "assets/comma/img/datacenter/reporter.png",
+    "bytes": 166397,
+    "sha256": "7dc08e3c7acdd2725993c695343a6371fab5b2173ebd6e640921633e36f2173f"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/reporter.webp",
+    "path": "assets/comma/img/datacenter/reporter.webp",
+    "bytes": 64350,
+    "sha256": "2e566411a8b82d5ed74e6a173fb1cdf47b4fe61771cf1a6ef331e4213400519f"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/side_view2.png",
+    "path": "assets/comma/img/datacenter/side_view2.png",
+    "bytes": 1367933,
+    "sha256": "2c0e2eac84e0e8bbd7195d235000cb8772573c9ef03e003e391ea93c1c9f2cfb"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/side_view2.webp",
+    "path": "assets/comma/img/datacenter/side_view2.webp",
+    "bytes": 122448,
+    "sha256": "fe1a5fd35c8c981bd3959a34d31ffe6968731bed0b3b484a3d06d9d8c66f1c61"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/tbox2.jpg",
+    "path": "assets/comma/img/datacenter/tbox2.jpg",
+    "bytes": 1317693,
+    "sha256": "47c4e161be9baf44df1f0e35cf335ab6e8d55ff4fad501f17406736d8f63a437"
+  },
+  {
+    "url": "https://blog.comma.ai/img/datacenter/tbox2.webp",
+    "path": "assets/comma/img/datacenter/tbox2.webp",
+    "bytes": 785346,
+    "sha256": "bda4c9594a7b6f5ded43afd79fa770fd9c5b945cf3aa4357f158395c710f477e"
+  },
+  {
+    "url": "https://blog.comma.ai/img/dev_speed/churn.png",
+    "path": "assets/comma/img/dev_speed/churn.png",
+    "bytes": 309919,
+    "sha256": "84f75f3be620753cbe067673ee557afd6541cd3b25d71e8af49734f243a229a0"
+  },
+  {
+    "url": "https://blog.comma.ai/img/dev_speed/compute.jpg",
+    "path": "assets/comma/img/dev_speed/compute.jpg",
+    "bytes": 1580681,
+    "sha256": "174252f6bf1f9f93646eb58d7ca7671db23c5ce992e274a64b8703e465d6c676"
+  },
+  {
+    "url": "https://blog.comma.ai/img/dev_speed/diff1.png",
+    "path": "assets/comma/img/dev_speed/diff1.png",
+    "bytes": 39819,
+    "sha256": "2264ae768bbc35851aae1ee3c215064340cf323e749f96857b1eb146f1374c5f"
+  },
+  {
+    "url": "https://blog.comma.ai/img/dev_speed/diff2.png",
+    "path": "assets/comma/img/dev_speed/diff2.png",
+    "bytes": 42428,
+    "sha256": "860ae1da29d688dd03d2fb166a6f7c8b79a3d6816dde764c8ca1fa5ca408fec4"
+  },
+  {
+    "url": "https://blog.comma.ai/img/dev_speed/on_device.png",
+    "path": "assets/comma/img/dev_speed/on_device.png",
+    "bytes": 38556,
+    "sha256": "097c762e1d29fb7a4a062b66d7aefb0993b800ffb5e22e4e5d24c08b3dc42e8c"
+  },
+  {
+    "url": "https://blog.comma.ai/img/dev_speed/train_tests.png",
+    "path": "assets/comma/img/dev_speed/train_tests.png",
+    "bytes": 237454,
+    "sha256": "af2f51357a1a0843016ec2afe680d50920b9e0ef5f9d6d603df8b23b633ed999"
+  },
+  {
+    "url": "https://blog.comma.ai/img/just_sim.mp4",
+    "path": "assets/comma/img/just_sim.mp4",
+    "bytes": 470390,
+    "sha256": "0e2ed401298830c4d35cbce183e75b38c927538d2021de45698aa84e55ab18df"
+  },
+  {
+    "url": "https://blog.comma.ai/img/kale_lenna.png",
+    "path": "assets/comma/img/kale_lenna.png",
+    "bytes": 1652138,
+    "sha256": "f4e9ca00877d0d5a6fb56449ec33e3784708311fbd03a898537d0fb957a9bb66"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/controls.png",
+    "path": "assets/comma/img/newdawn/controls.png",
+    "bytes": 278450,
+    "sha256": "0b147ed421c70d66af4ddc0d7f3a9ee72a82a25af0baaea0464cee8303d4f901"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/controls.webp",
+    "path": "assets/comma/img/newdawn/controls.webp",
+    "bytes": 69082,
+    "sha256": "f8f8adfb3fdd205383fb4ab8fd5761538de05982aab9375ce20eda84c35c856a"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/exp_compute.png",
+    "path": "assets/comma/img/newdawn/exp_compute.png",
+    "bytes": 823745,
+    "sha256": "304bfb816506ed2396ff1eebb91a483a23aec9e5541e9145a32cfe7b95f3c7f5"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/exp_compute.webp",
+    "path": "assets/comma/img/newdawn/exp_compute.webp",
+    "bytes": 147698,
+    "sha256": "b1682b100bd87f3818486a12de5589b4ca33b0874b45791dd8dafd53e90c2404"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/handy.jpg",
+    "path": "assets/comma/img/newdawn/handy.jpg",
+    "bytes": 556507,
+    "sha256": "ca551c10eac36b5eab4bfd4a2c83be385eab9925e41f12e0a9701a797936d875"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/handy.webp",
+    "path": "assets/comma/img/newdawn/handy.webp",
+    "bytes": 150164,
+    "sha256": "4d7af28a40c0d965f90a3629bf22458a60ef141a07b20c0d51eb8436ba66d41b"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/taco_cover.png",
+    "path": "assets/comma/img/newdawn/taco_cover.png",
+    "bytes": 2515098,
+    "sha256": "df36d3b9f43ef8bccba0554edc5339e168c0107f6a28c5b2aee50436a0b4bed6"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/taco_cover.webp",
+    "path": "assets/comma/img/newdawn/taco_cover.webp",
+    "bytes": 144678,
+    "sha256": "01ed3c9a459e48b091e109bf626a0d7eb8b6598b1f782c79abae79ba8b820d10"
+  },
+  {
+    "url": "https://blog.comma.ai/img/newdawn/train_in_sim3.mp4",
+    "path": "assets/comma/img/newdawn/train_in_sim3.mp4",
+    "bytes": 8991275,
+    "sha256": "cecebe31a11b4fdd4808d7c8f4d2b1c9238d0af91da4ea8dfc22a6ff3bbe3f07"
+  },
+  {
+    "url": "https://blog.comma.ai/img/no_gt.mp4",
+    "path": "assets/comma/img/no_gt.mp4",
+    "bytes": 454433,
+    "sha256": "1e908b99f96beda3607d08690824dba5be54b7f26af7013f8054210ef0000081"
+  },
+  {
+    "url": "https://blog.comma.ai/img/recovery.mp4",
+    "path": "assets/comma/img/recovery.mp4",
+    "bytes": 931976,
+    "sha256": "42639104dffc9616df7b1816715d031e73240003f8bcfbb8f63c8a8f92213c07"
+  },
+  {
+    "url": "https://blog.comma.ai/img/settings_qt.png",
+    "path": "assets/comma/img/settings_qt.png",
+    "bytes": 198357,
+    "sha256": "29afdedf85d5fb58ec46954e1739073afbe39dadfd6165ed72be7438976b828b"
+  },
+  {
+    "url": "https://blog.comma.ai/img/towards-a-superhuman-driving-agent/a-sample-of-data-collected-by-openpilot-in-june-2020.png",
+    "path": "assets/comma/img/towards-a-superhuman-driving-agent/a-sample-of-data-collected-by-openpilot-in-june-2020.png",
+    "bytes": 205642,
+    "sha256": "1dc2f3150dfd1f0bd5af634fa5a983cae1f819b42db2ac601da8914e17263bda"
+  },
+  {
+    "url": "https://blog.comma.ai/img/towards-a-superhuman-driving-agent/automatic-annotations-of-lane-lines-and-road-edges.png",
+    "path": "assets/comma/img/towards-a-superhuman-driving-agent/automatic-annotations-of-lane-lines-and-road-edges.png",
+    "bytes": 267412,
+    "sha256": "7c3a7e3e45b1d9f13959d0c7175b5a85fabe6850a114c95a68200fff0c3463e2"
+  },
+  {
+    "url": "https://blog.comma.ai/img/towards-a-superhuman-driving-agent/ground-truth-labels-for-driver-monitoring.jpg",
+    "path": "assets/comma/img/towards-a-superhuman-driving-agent/ground-truth-labels-for-driver-monitoring.jpg",
+    "bytes": 79834,
+    "sha256": "38657366a25d209ad11db116f0dff3c35a94b9b736632c055a9c5e7b04acd98c"
+  },
+  {
+    "url": "https://blog.comma.ai/img/towards-a-superhuman-driving-agent/we-can-get-insight-into-what-is-encoded-in-the-1024-output.png",
+    "path": "assets/comma/img/towards-a-superhuman-driving-agent/we-can-get-insight-into-what-is-encoded-in-the-1024-output.png",
+    "bytes": 254116,
+    "sha256": "ce275cb904bcf3b7f4e74ff1f4173730023aac691dced00417463416c5d82bf2"
+  },
+  {
+    "url": "https://blog.comma.ai/img/vision_diagram.png",
+    "path": "assets/comma/img/vision_diagram.png",
+    "bytes": 47336,
+    "sha256": "9613a766759f3da9b32c9a653a53877784e28d130000b1339c1f000302213264"
+  },
+  {
+    "url": "https://blog.comma.ai/img/vision_pred_b.png",
+    "path": "assets/comma/img/vision_pred_b.png",
+    "bytes": 472476,
+    "sha256": "fc73e5254a33634fd4c2d6748fa09baa5bf126f0b931021de7f41517ead02c6d"
+  },
+  {
+    "url": "https://blog.comma.ai/img/warp_sim.png",
+    "path": "assets/comma/img/warp_sim.png",
+    "bytes": 47378,
+    "sha256": "6b5cfa19ab99fcda118d4e6e3e4bef76e8274a59d769713c3393ce05f98ff0ab"
+  },
+  {
+    "url": "https://blog.comma.ai/img/with_gt.mp4",
+    "path": "assets/comma/img/with_gt.mp4",
+    "bytes": 645006,
+    "sha256": "917bbc94cbabf9706bbec5ed06b695ad6373e9874914a949dfda8183fe562148"
+  }
+]

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lest we stagnate">
+  <meta name="theme-color" content="#ffffff">
+  <title>Development speed over everything — harald&#x27;s little corner of the internet</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://blog.comma.ai/dev-speed/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../" aria-label="harald&#x27;s little corner of the internet home"><span class="site-name">harald&#x27;s little corner of the internet</span><span class="site-tagline">Let&#x27;s create life</span></a>
+      <nav aria-label="Main navigation"><a href="../../blogs/" aria-current="page">Blogs</a><a href="../../projects/">Projects</a><a href="../../pods-talks/">Pods/Talks</a><a class="nav-github" href="https://github.com/haraschax">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main" class="article-wrap">
+      <a class="back-link" href="../">← Blogs</a>
+      <article>
+        <header class="article-header">
+          <p class="post-meta"><time datetime="2022-10-11">October 11, 2022</time></p>
+          <div class="article-title"><a class="publisher-link" href="https://comma.ai/" aria-label="comma.ai" title="comma.ai"><img src="../../assets/github/commaai.jpg" alt="" width="24" height="24"></a><h1>Development speed over everything</h1></div>
+          <p class="article-byline">Harald Schäfer</p>
+        </header>
+        <div class="article-body">
+<p>Any software project that lets development become slower and harder as the quality of the product increases will eventually stagnate.
+It is critical that improving our code without introducing regressions is and remains easy forever. If we can improve openpilot today at the cost of future progress, it’s not worth it.
+In practice this means that the majority software development time at comma is spent on tests, tools, infrastructure, and deleting code.</p>
+<p>In the blog post I will outline some of the things we’ve focused on to ensure a good and fast development environment, as well as a concrete example
+of what it takes to make and deploy a small change to our neural network architecture.</p>
+<h2 id="simple-code">Simple code</h2>
+<p>For code to be easy to work on it needs to be simple, readable, and use good abstractions. We’ve spent a
+tremendous amount of effort to manage the complexity of our codebase. One way to look at the complexity of a codebase is to
+look at the total of lines of code. Line count isn’t a perfect metric, but paired with good programming practices
+it serves as a decent proxy for complexity. Below you can see the churn graph of all of the C, C++, and python code in the
+openpilot repository. You can see the total line count barely increased over 30 months, while openpilot went from supporting
+~50 car models to 200+, and improved in countless other ways.</p>
+<figure>
+<img alt="Total lines of code (C, C++, and python) in the openpilot repository over last 30 months, colored by date introduced" decoding="async" loading="lazy" src="../../assets/comma/img/dev_speed/churn.png"/>
+<figcaption>Total lines of code (C, C++, and python) in the openpilot repository over last 30 months, colored by date introduced</figcaption>
+</figure>
+<p>Outside of openpilot, we’ve developed several other projects that all have a strong focus on achieving the task while keeping
+code complexity to an absolute minimum. <a href="https://github.com/commaai/laika" rel="noopener noreferrer" target="_blank">Laika</a> for GNSS processing, <a href="https://github.com/commaai/rednose" rel="noopener noreferrer" target="_blank">rednose</a>
+for kalman filtering, <a href="https://github.com/geohot/minikeyvalue" rel="noopener noreferrer" target="_blank">minikeyvalue</a> value for distributed data storage, and most recently <a href="https://github.com/geohot/tinygrad/tree/master/tinygrad" rel="noopener noreferrer" target="_blank">tinygrad</a> for deep learning.</p>
+<h2 id="continuous-integration-testing">Continuous integration testing</h2>
+<figure>
+<img alt="CI tests that run on every openpilot commit on comma 3 hardware" decoding="async" loading="lazy" src="../../assets/comma/img/dev_speed/on_device.png"/>
+<figcaption>CI tests that run on every openpilot commit on comma 3 hardware</figcaption>
+</figure>
+<p>Simple code isn’t everything. Even the best engineers working on the simplest code, make mistakes. Having complete,
+fast, and reliable CI testing can point out bugs quickly without having to waste time debugging. CI in openpilot runs tests
+across the entire stack, including tests that run on dedicated <a href="https://comma.ai/shop/products/three" rel="noopener noreferrer" target="_blank">comma threes</a> running simulations while tracking all sorts
+of performance including CPU usage, thermals, etc…</p>
+<h2 id="software-20">Software 2.0</h2>
+<p><a href="../end-to-end-lateral-planning/" rel="noopener noreferrer" target="_blank">End-to-end machine learning</a> is at the core of comma’s approach to self-driving. <a href="https://karpathy.medium.com/software-2-0-a64152b37c35" rel="noopener noreferrer" target="_blank">Machine learning</a> allows us to avoid writing
+a lot of complex logic, and instead just work neural network training code with goal functions and letting the neural networks figure out the rest.</p>
+<h2 id="24hr-models">24hr models</h2>
+<p>A lot of openpilot’s behavior is determined by the neural network models we train. To make sure we can iterate quickly
+when making changes to the models, it’s critical that the models train quickly. Generally speaking models are better
+when they train longer, but once you’ve shipped a model that took a week to train it can be very hard to make a model
+that’s better without also letting it train for a week. If model iterations would take a week, that would be a bottleneck in the development speed of improving models.</p>
+<p>To ensure we only ship models that train fast, we introduced the following piece of code in our universal pytorch
+training script, which kills your training task if it takes too long. It’s easy to circumvent, but it
+encourages good practice.</p>
+<pre tabindex="0"><code># 24HR AUTOKILL
+total_time = time.monotonic() - start_time
+if total_time &gt; 60*60*24:
+  print('Your training run took over 24hrs and was killed')
+  break
+</code></pre><h2 id="training-tests">Training tests</h2>
+<figure>
+<img alt="Snapshot of our model training tracker, including a variety of in the loop tests" decoding="async" loading="lazy" src="../../assets/comma/img/dev_speed/train_tests.png"/>
+<figcaption>Snapshot of our model training tracker, including a variety of in the loop tests</figcaption>
+</figure>
+<p>The 24hr training limit helps keep model iterations relatively fast, but it’s important to understand how well a model
+will perform in the real world without needing to test in a car, or even waiting for the training run to finish.
+Our model trainers run test suites that capture the full range of openpilot’s behavior at various
+intervals during training automatically. This way we can generally know how the model will perform in the
+real world without manually needing to run any tests.</p>
+<h2 id="local-compute-cluster">Local compute cluster</h2>
+<p>At our new office we have a beautiful new compute cluster. This compute cluster has ~3 petabytes of SSD storage, ~450 GPUs, ~5000 CPUs, and a 10Gbit connection to our workstations. Using local compute is cheaper than running a similar amount of compute in the cloud. Owning the compute cluster also means we can customize it to be optimal for our purposes. And lastly, because we buy compute rather than renting it in the cloud, most of the cost is upfront and not variable. This low cost to using the servers encourages experiments and development.</p>
+<figure>
+<img alt="compute" decoding="async" loading="lazy" src="../../assets/comma/img/dev_speed/compute.jpg"/>
+</figure>
+<h2 id="example-keyboard-to-car-in-a-few-commands">Example: Keyboard to car in a few commands</h2>
+<p>Recently I made an experimental change to our driving model, which changed the amount of historical context (information from previous images) the driving model takes in to determine where to drive.
+It changes the input context from 8 image pairs (2s at 4FPS) to 40 image pairs (2s at 20FPS).</p>
+<p>This required the following git diff in our model architecture:</p>
+<figure>
+<img alt="diff1" decoding="async" loading="lazy" src="../../assets/comma/img/dev_speed/diff1.png"/>
+</figure>
+<p>With this change we can run a command to dispatch a model training job on a training machine.</p>
+<pre tabindex="0"><code>./xx/torch/train.py rldriving /home/batman/openpilot/xx/pipeline/route_lists/train_500k_20211216.txt --vision 1456d261-d232-4654-8885-4d9fde883894/440 --klblock 46812c81-a363-496f-b71e-5f24401076f7/299 -c xx/torch/configs/rldriving_standard --scheduler onecycle --shuffle 200 --epochs 701 --fixed_capacity 4.0 --resblock_expansion 3 --opdir harald
+</code></pre><p>This trainer requires driving to be simulated in the training loop, to be sure the model can be
+robust to its own mistakes. The trainer automatically starts rollout workers on the entire compute
+cluster to start producing training data. With all the training tests and metrics we can evaluate
+the model during training and confirm that everything appears to be going well. With the recent
+compute cluster improvements the job is done in less than 10 hours!</p>
+<p>Now the model is ready to compile, which we do with the following command, and then some git commands to commit the changes to an <a href="https://github.com/commaai/openpilot/commit/24432a3aced4d9be6dfa8096088e6f1c4e4f70a9" rel="noopener noreferrer" target="_blank">openpilot branch</a>.</p>
+<pre tabindex="0"><code>./xx/ml_tools/snpe/compile_torch_nogru.py 1456d261-d232-4654-8885-4d9fde883894/440  3f048943-28b5-4471-8ac5-d3a4fe9e4773/700
+git branch full_hist
+git checkout full_hist
+git add selfdrive/modeld/models/supercombo.onnx
+git commit -m "1456d261-d232-4654-8885-4d9fde883894/440  3f048943-28b5-4471-8ac5-d3a4fe9e4773/700"
+git push
+</code></pre><p>Now in theory the openpilot branch should be ready to drive on in a car, but unfortunately it fails compilation on the device
+which we can see in the openpilot CI test, which fails with the following error.</p>
+<pre tabindex="0"><code>  File "/usr/local/pyenv/versions/3.8.10/lib/python3.8/site-packages/pyopencl/__init__.py", line 583, in _build_and_catch_errors
+    raise err
+pyopencl._cl.RuntimeError: clBuildProgram failed: OUT_OF_HOST_MEMORY - clBuildProgram failed: OUT_OF_HOST_MEMORY - clBuildProgram failed: OUT_OF_HOST_MEMORY
+Build on &lt;pyopencl.Device 'QUALCOMM Adreno(TM)' on 'QUALCOMM Snapdragon(TM)' at 0x7f5b524508&gt;:
+</code></pre><p>This due to an inefficient architecture choice during compilation. This could have been anticipated if on-device compilation was tested during
+training, or during CI of the commit that changes the training behavior. Something we will work to improve in the future. Either way, the following
+git diff fixes compilation.</p>
+<figure>
+<img alt="diff2" decoding="async" loading="lazy" src="../../assets/comma/img/dev_speed/diff2.png"/>
+</figure>
+<p>We now repeat the compilation and git commands. And all we have to do to run it on a test car, like our rav4, is:</p>
+<pre tabindex="0"><code>./xx/chffr/ssh/connect.py rav4
+git checkout full_hist
+sudo reboot
+</code></pre><p>And now it is ready to drive on in a car. All this change took was a handful of commands, with tons of automatic checks
+running along the way. This was an easy change, but hopefully it gives you an idea of what it’s like to make changes in our development
+environment, that we’ve been working so hard to improve.</p>
+<p><em>Written by: Harald Schäfer</em></p>
+</div>
+      </article>
+      <a class="back-link article-end" href="../">← All blogs</a>
+    </main>
+  </div>
+</body>
+</html>

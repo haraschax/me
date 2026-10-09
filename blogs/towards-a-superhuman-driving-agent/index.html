@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="At comma research, our mission is to build a superhuman driving agent. A superhuman driving agent is one that can drive a car to your destination safer, more comfortably and more reliably than you can.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Towards a superhuman driving agent — harald&#x27;s little corner of the internet</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://blog.comma.ai/towards-a-superhuman-driving-agent/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../" aria-label="harald&#x27;s little corner of the internet home"><span class="site-name">harald&#x27;s little corner of the internet</span><span class="site-tagline">Let&#x27;s create life</span></a>
+      <nav aria-label="Main navigation"><a href="../../blogs/" aria-current="page">Blogs</a><a href="../../projects/">Projects</a><a href="../../pods-talks/">Pods/Talks</a><a class="nav-github" href="https://github.com/haraschax">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main" class="article-wrap">
+      <a class="back-link" href="../">← Blogs</a>
+      <article>
+        <header class="article-header">
+          <p class="post-meta"><time datetime="2020-06-29">June 29, 2020</time></p>
+          <div class="article-title"><a class="publisher-link" href="https://comma.ai/" aria-label="comma.ai" title="comma.ai"><img src="../../assets/github/commaai.jpg" alt="" width="24" height="24"></a><h1>Towards a superhuman driving agent</h1></div>
+          <p class="article-byline">Harald Schäfer</p>
+        </header>
+        <div class="article-body">
+<p>At comma research, our mission is to build <strong>a superhuman driving agent.</strong> A superhuman driving agent is one that can drive a car to your destination safer, more comfortably and more reliably than you can.</p>
+<p>We believe a superhuman driving agent can be cleanly split into a planner and controller. The openpilot team maintains a classical controls stack that should be sufficient for superhuman driving. So comma research just needs to build a planner that takes in video and tells the controller where and how fast to drive. Ideally, this planner should be written completely in <a href="https://medium.com/@karpathy/software-2-0-a64152b37c35" rel="noopener noreferrer" target="_blank">software 2.0</a>. The three major parts of building this planner are <strong>collecting data</strong>, <strong>annotating data</strong> and finally <strong>training a planner.</strong></p>
+<p>While we work towards superhuman driving capabilities, <a href="https://github.com/commaai/openpilot" rel="noopener noreferrer" target="_blank">openpilot</a> is an always improving level 2 self-driving system. This means the driver needs to pay attention at all times, which is encouraged by a <strong>driver monitoring</strong> system.</p>
+<h2 id="collecting-data">Collecting data</h2>
+<figure>
+<img alt="A sample of data collected by openpilot in June 2020." decoding="async" loading="lazy" src="../../assets/comma/img/towards-a-superhuman-driving-agent/a-sample-of-data-collected-by-openpilot-in-june-2020.png"/>
+<figcaption>A sample of data collected by openpilot in June 2020.</figcaption>
+</figure>
+<p>Making a superhuman planner requires data. To satisfy these data requirements openpilot constantly logs camera footage of the road and readings from a variety of sensors, these logs are then uploaded to our servers. Currently, tens of thousands of kilometers are driven with openpilot across the globe every day, contributing to a dataset of already over 20 years of continuous driving experience. We believe this dataset to be a fairly complete representation of the driving problem.</p>
+<h2 id="annotating-data">Annotating data</h2>
+<p>The raw data is not immediately useful. It needs to be processed and annotated to be used for training, testing and general data analysis. This annotation includes 3D localization of every video frame, semantic segmentation, detecting of lane changes and much more. All this data annotation is done automatically, human labeling does not scale.</p>
+<figure>
+<img alt="Automatic annotations of lane lines and road edges." decoding="async" loading="lazy" src="../../assets/comma/img/towards-a-superhuman-driving-agent/automatic-annotations-of-lane-lines-and-road-edges.png"/>
+<figcaption>Automatic annotations of lane lines and road edges.</figcaption>
+</figure>
+<p>It is solving this part of the problem that has lead to the open-sourcing of <a href="https://github.com/commaai/comma2k19" rel="noopener noreferrer" target="_blank">a dataset</a>, <a href="https://github.com/commaai/laika" rel="noopener noreferrer" target="_blank">a GNSS processing library</a> and <a href="https://github.com/commaai/rednose" rel="noopener noreferrer" target="_blank">a kalman filter library for high-performance visual odometry.</a></p>
+<h2 id="training-a-planner">Training a planner</h2>
+<p>Most attempts at making a superhuman planner involve making a perception stack to detect certain human understandable aspects of the environment, such as cars, pedestrians and lanes. A planning stack then makes plans based on these perception outputs. The problem with this approach is that the planner is limited to only make plans based on what is described in the hand-coded perception layer, <a href="https://youtu.be/hx7BXih7zx8?t=1477" rel="noopener noreferrer" target="_blank">which is doomed to be never good enough</a>.</p>
+<p>We believe the most promising way to make a superhuman planner is to make a planner that mimics human policy. The underlying assumption is that human mistakes are generally deviations from the mean. So a planner that learns to predict the the most probable human policy for every scenario will make less mistakes than a human.</p>
+<p>When building an end-to-end planner, it is a good idea to have a compressed representation of a driving scene. As long as it is a learned set of features, not a hand-coded set of features. To achieve this we train <strong>vision models</strong> that compress all information relevant to planning from an image into a feature vector.</p>
+<figure>
+<img alt="We can get insight into what is encoded in the 1024 output vector of the vision model by running it on an image and trying to reconstruct an image from it with a GAN. Above is the original image of a road, below is a reconstruction made by a GAN trained on a few million images and feature vectors. Notice how details relevant to planning such as locations of the lanes and lead car are preserved, while irrelevant details such as the colors of cars and background scenery are lost." decoding="async" loading="lazy" src="../../assets/comma/img/towards-a-superhuman-driving-agent/we-can-get-insight-into-what-is-encoded-in-the-1024-output.png"/>
+<figcaption>We can get insight into what is encoded in the 1024 output vector of the vision model by running it on an image and trying to reconstruct an image from it with a GAN. Above is the original image of a road, below is a reconstruction made by a GAN trained on a few million images and feature vectors. Notice how details relevant to planning such as locations of the lanes and lead car are preserved, while irrelevant details such as the colors of cars and background scenery are lost.</figcaption>
+</figure>
+<p>Finally we can train Recurrent Neural Networks that generate driving policy from a sequence of these feature vectors. There is a lot of nuance in this step that is quite important. The planning models are trained in a noisy simulator to ensure they are trained on-policy and are resilient to noise. Finding loss functions that can accurately reflect whether machine policy mimics human policy is also a continual challenge, currently openpilot models use variations of <a href="https://towardsdatascience.com/a-hitchhikers-guide-to-mixture-density-networks-76b435826cca" rel="noopener noreferrer" target="_blank">Mixture Density Networks</a>.</p>
+<h2 id="driver-monitoring">Driver Monitoring</h2>
+<p>Lastly, as long as openpilot is not superhuman all the time, it is important for openpilot to confirm the driver is always ready to take over control of the car when needed. It is the research division’s responsibility to build and maintain a system that can monitor the driver’s attention level and alert an inattentive driver accordingly.</p>
+<p>Like the planning model, the driver monitoring neural network is vision-based and trained on video footage from openpilot users that decide to upload it. This video is also annotated with automatically generated ground truth using a combination of open-source and custom neural networks.</p>
+<figure>
+<img alt="Ground truth labels for driver monitoring." decoding="async" loading="lazy" src="../../assets/comma/img/towards-a-superhuman-driving-agent/ground-truth-labels-for-driver-monitoring.jpg"/>
+<figcaption>Ground truth labels for driver monitoring.</figcaption>
+</figure>
+<p>openpilot’s abilities will become superhuman gradually. It will first become superhuman in some parts of some drives (level 3 self-driving), then all parts of some drives (level 4) and finally all parts of all drives (level 5). Driver monitoring will play a crucial role during this transition, by clearly communicating with the driver when it is safe to relax and when more attention is necessary. Already, the strictness of openpilot’s driver monitoring policy depends on road conditions.</p>
+<h2 id="join-the-team">Join the team</h2>
+<p>If you are excited by the things described here and have relevant experience, <a href="https://comma.ai/jobs" rel="noopener noreferrer" target="_blank">apply for a job</a> in the research division!</p>
+<p>Harald Schäfer,<br/>
+Head of Research @ <a href="https://comma.ai/" rel="noopener noreferrer" target="_blank">comma.ai</a></p>
+</div>
+      </article>
+      <a class="back-link article-end" href="../">← All blogs</a>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The autonomy team’s goal is to build robotic agents. Agents that are open-source, useful, and that you can fully own. Our main product and current focus is building the world’s best ADAS system. But the…">
+  <meta name="theme-color" content="#ffffff">
+  <title>Autonomy — harald&#x27;s little corner of the internet</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://blog.comma.ai/autonomy/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../" aria-label="harald&#x27;s little corner of the internet home"><span class="site-name">harald&#x27;s little corner of the internet</span><span class="site-tagline">Let&#x27;s create life</span></a>
+      <nav aria-label="Main navigation"><a href="../../blogs/" aria-current="page">Blogs</a><a href="../../projects/">Projects</a><a href="../../pods-talks/">Pods/Talks</a><a class="nav-github" href="https://github.com/haraschax">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main" class="article-wrap">
+      <a class="back-link" href="../">← Blogs</a>
+      <article>
+        <header class="article-header">
+          <p class="post-meta"><time datetime="2024-07-23">July 23, 2024</time></p>
+          <div class="article-title"><a class="publisher-link" href="https://comma.ai/" aria-label="comma.ai" title="comma.ai"><img src="../../assets/github/commaai.jpg" alt="" width="24" height="24"></a><h1>Autonomy</h1></div>
+          <p class="article-byline">Harald Schäfer</p>
+        </header>
+        <div class="article-body">
+<p>The autonomy team’s goal is to build robotic agents. Agents that are open-source, useful, and that you can fully own. Our main product and current focus is building the world’s best ADAS system. But the methods and strategies we are using to solve these problems are generic, they are not specific to driving.</p>
+<figure>
+<picture style="margin: auto;"><source srcset="../../assets/comma/img/newdawn/taco_cover.webp" type="image/webp"/>
+<img alt="A comma three driving a car to taco bell fully end-to-end" decoding="async" loading="lazy" src="../../assets/comma/img/newdawn/taco_cover.png" style=""/>
+</picture>
+<figcaption style="font-size: 0.85em; font-family: InterRegular;"><p>A comma three driving a car to taco bell fully end-to-end</p></figcaption>
+</figure>
+<p>Self-driving is a great place to start if you want to develop general-purpose robotics. A car is a robot with pretty simple actuators, and it is easy to collect data showing what good driving looks like. Most importantly, partial self-driving is useful and something people want to pay money for. Humanoid robots are exciting, but incredibly difficult. There are many useful intermediates that must be achieved before useful humanoid robots as a product are realistic, companies that don’t recognize this will fail. Just as overly ambitious self-driving car companies failed over the last decade.</p>
+<h2 id="solving-self-driving-cars-with-generic-methods">Solving self-driving cars with generic methods</h2>
+<p>comma was founded on the idea that generic learning methods are superior. The  <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" rel="noopener noreferrer" target="_blank">bitter lesson</a> in ML is that we must make methods that learn how to discover, not contain what we have discovered. In a world where compute continues to increase exponentially, methods that scale with compute will outcompete methods that don’t.</p>
+<figure>
+<picture style="margin: auto;"><source srcset="../../assets/comma/img/newdawn/exp_compute.webp" type="image/webp"/>
+<img alt="Exponential FLOP usage of models" decoding="async" loading="lazy" src="../../assets/comma/img/newdawn/exp_compute.png" style=""/>
+</picture>
+<figcaption style="font-size: 0.85em; font-family: InterRegular;"><p>Exponential FLOP usage of models</p></figcaption>
+</figure>
+<p>In practice, a generic strategy for autonomous driving means making a driving agent that learns how to drive by observing human driving behavior. We have collected millions of miles of driving data of humans driving, we just need to have an ML system learn how to drive like them. This is a dream comma has had <a href="https://arxiv.org/abs/1608.01230" rel="noopener noreferrer" target="_blank">since the beginning</a>. But what was once a dream is now reality. Today openpilot drives over 50% of miles of our fleet of 10k+ devices, all while it was never trained to stay between lanelines or follow any particular rules, but still learned how to drive. This has been true for a couple years, but we are now again at the cusp of another breakthrough. In this blogpost I’ll talk about what we’ve achieved, and what’s still coming for the autonomy team.</p>
+<h2 id="what-weve-achieved">What we’ve achieved</h2>
+<h3 id="end-to-end-lateral">End-to-end lateral</h3>
+<p>openpilot has always predicted the path the human would drive. But just learning the most likely human path off-policy is not enough for the car to drive well. The car will just drift out the lane, something <a href="../end-to-end-lateral-planning/" rel="noopener noreferrer" target="_blank">we’ve discussed several times</a>. For most of the early years at comma lanelines were still used in openpilot to make the car stay in lane and the end-to-end path was only used in situations where the lanelines were unclear. March 2021 is the first time <a href="https://youtu.be/tZgfDVGXdmk?si=ZgXvlZeXRY3LuQs2" rel="noopener noreferrer" target="_blank">we shipped</a> models that could do steering control well without being told to stay between lanelines, but it was released under an opt-in toggle. In <a href="https://blog.comma.ai/0815release/">July 2022</a>, we finally released end-to-end lateral as the default.</p>
+<figure>
+<video autoplay="autoplay" controls="" loop="true" muted="" playsinline="" preload="metadata" style="margin: auto auto 1em; width: 100%; max-height: 512px;">
+<source src="../../assets/comma/img/no_gt.mp4"/>
+</video>
+<figcaption style="font-size: 0.85em; font-family: InterRegular;"><p>Driving models need to learn on-policy in a noisy simulator to drive well</p></figcaption>
+</figure>
+<h3 id="end-to-end-longitudinal">End-to-end longitudinal</h3>
+<p>openpilot had used a pretty classical radar policy for longitudinal since the beginning, a combination of model predictions and radar measurements would tell the car to slow down or speed up just like your car’s ACC. We’ve increasingly relied on the ML model’s predictions, but what is shipped in release today is still fundamentally this same approach. In November 2022 we shipped end-to-end longitudinal <a href="https://blog.comma.ai/090release/" rel="noopener noreferrer" target="_blank">behind an experimental toggle</a>, where it has remained since.</p>
+<blockquote class="twitter-tweet"><p dir="ltr" lang="en">We will be driven to Taco Bell:<br/><br/>• without a disengagement<br/>• on a comma three<br/>• in a stock, production, car<br/>• using open source code<br/>• by the end of the year<a href="https://twitter.com/hashtag/level2?src=hash&amp;ref_src=twsrc%5Etfw">#level2</a> <a href="https://twitter.com/hashtag/adas?src=hash&amp;ref_src=twsrc%5Etfw">#adas</a> <a href="https://twitter.com/hashtag/leftturn?src=hash&amp;ref_src=twsrc%5Etfw">#leftturn</a> <a href="https://twitter.com/hashtag/rightturn?src=hash&amp;ref_src=twsrc%5Etfw">#rightturn</a> <a href="https://twitter.com/hashtag/stoplight?src=hash&amp;ref_src=twsrc%5Etfw">#stoplight</a> <a href="https://twitter.com/hashtag/fsd?src=hash&amp;ref_src=twsrc%5Etfw">#fsd</a> <a href="https://t.co/5VpXjchhM5">pic.twitter.com/5VpXjchhM5</a></p>— comma (@comma_ai) <a href="https://twitter.com/comma_ai/status/1494915073394966532?ref_src=twsrc%5Etfw">February 19, 2022</a></blockquote>
+<h3 id="end-to-end-nav">End-to-end nav</h3>
+<p>By the end of 2022 we also hit our goal of <a href="https://www.youtube.com/watch?v=cAWScxZuc0g&amp;ab_channel=comma" rel="noopener noreferrer" target="_blank">driving to Taco Bell</a>. To get to a specific place we need to tell openpilot where you want to go, otherwise it would just drive on the same road forever. We wanted to use an end-to-end approach, so we just put the video-stream of turn-by-turn navigation into the driving model so it knows where you want to go. We released this feature in experimental mode in 2023, but ended up removing it because it was slowing down our progress in shipping improvements to the longitudinal policy, which is our biggest priority. We will add it back once a lack of navigation becomes the majority of our users’ disengagements.</p>
+<h2 id="whats-still-coming">What’s still coming</h2>
+<h3 id="world-model-as-a-simulator">World model as a simulator</h3>
+<p>Our biggest obstacle over the last couple of years has been the quality of the simulator we train the driving models in. Any imperfections in that simulation will cause issues in training. Our simulator, that works by estimating the depth of the scene and reprojecting the scene, has some fundamental issues. Depth estimation is hard, not all pixels have a depth (like reflections), and it doesn’t answer the question of what to inpaint in areas that you couldn’t see in the original view. All these issues have been limiting the quality of our driving models, so we need a new simulator. The solution is using a generative <a href="https://www.youtube.com/watch?v=EqQNZXqzFSI" rel="noopener noreferrer" target="_blank">model to simulate driving.</a> A simulator like that will have less predictable artifacts, and requires less assumptions about the world (like depth, flat road, etc…), and so is also more generic.</p>
+<figure>
+<video autoplay="autoplay" controls="" loop="true" muted="" playsinline="" preload="metadata" style="margin: auto auto 1em; width: 100%; max-height: 512px;">
+<source src="../../assets/comma/img/newdawn/train_in_sim3.mp4"/>
+</video>
+<figcaption style="font-size: 0.85em; font-family: InterRegular;"><p>A driving model learning in learned simulator</p></figcaption>
+</figure>
+<p>We’ve had success with this approach in the last couple of years and have since recently been driving on models trained in this simulator. It’s <a href="https://github.com/commaai/openpilot/pull/32790" rel="noopener noreferrer" target="_blank">even available</a> for people to try. We expect these models to improve quickly, and be a revolution in the quality of openpilot’s driving. You’ll hear more details about this simulator soon from our Head of ML. We intend to ship a model trained in this new architecture before end of <a href="https://x.com/comma_ai/status/1800285521568317451" rel="noopener noreferrer" target="_blank">October 2024</a>.</p>
+<h3 id="the-need-for-rl">The need for RL</h3>
+<p>We managed to make openpilot drive end-to-end, by learning on-policy in a learned simulator. But that simulator is trained off-policy with a <a href="https://x.com/RichardSSutton/status/1813987506200957103" rel="noopener noreferrer" target="_blank">one-step assumption</a>. This means that during simulation rollouts, the model is exposed to generated data, which may not fully be captured in the training data. This effect can cause simulations to diverge, especially longer simulations. To fix this the model should be trained by rolling out entire simulation sequences, and rewarding the model for producing realistic rollouts. This on-policy training combined with optimizing a non-differentiable reward makes it a <a href="https://en.wikipedia.org/wiki/Reinforcement_learning" rel="noopener noreferrer" target="_blank">Reinforcement Learning</a> problem.</p>
+<figure>
+<picture style="margin: auto;"><source srcset="../../assets/comma/img/newdawn/controls.webp" type="image/webp"/>
+<img alt="The comma controls challenge is a difficult RL problem" decoding="async" loading="lazy" src="../../assets/comma/img/newdawn/controls.png" style=""/>
+</picture>
+<figcaption style="font-size: 0.85em; font-family: InterRegular;"><p>The <a href="https://github.com/commaai/controls_challenge" rel="noopener noreferrer" target="_blank">comma controls challenge</a> is a difficult RL problem</p></figcaption>
+</figure>
+<p>The policy models could also benefit from RL training. The policy models are trained on-policy to output human-like trajectories for curvature and acceleration. Low-level feedback controllers then try to achieve those trajectories. These low-level controllers are not perfect, and cause issues with driving performance. We’ve made a lot of progress making <a href="https://blog.comma.ai/0815release/#torque-controller">our controllers smarter</a>, but for optimal performance the controllers themselves must be learned too, for which we again need RL.</p>
+<p>RL solutions are in their infancy, and have had little practical success. We expect this will change soon and solve these issues. Eventually we will also allow on-device RL training. This will let openpilot learn to understand the differences between individual cars and control them optimally, as well as learn from disengagements to improve over time.</p>
+<h2 id="the-future-of-robotics">The future of robotics</h2>
+<p>If you look at the dates in this write-up you’ll notice that all achievements happened in the last couple years. That is despite comma working towards them since its inception. Here is George describing almost exactly what we ended up shipping <a href="https://youtu.be/KTrgRYa2wbI?si=-BYu6zGs_DZdoS6s&amp;t=213" rel="noopener noreferrer" target="_blank">in 2015</a>. We’ve <a href="../dev-speed/">prioritized development speed</a> for several years and are now reaping the rewards. I hope you can share our sense of optimism about this clear acceleration.</p>
+<figure>
+<picture style="margin: auto;"><source srcset="../../assets/comma/img/newdawn/handy.webp" type="image/webp"/>
+<img alt="Your future household robot?" decoding="async" loading="lazy" src="../../assets/comma/img/newdawn/handy.jpg" style=""/>
+</picture>
+<figcaption style="font-size: 0.85em; font-family: InterRegular;"><p>Your future household robot?</p></figcaption>
+</figure>
+<p>The methods we use are not specific to driving, they are generic learning strategies that will scale to all of robotics. And they will be useful to create robots that do your dishes and your laundry. When those robots do eventually come, we want to make sure there are some that you can buy that run open-source software. A useful robot that is not owned by some corporation, but truly belongs to you.</p>
+<p><em>Harald Schäfer,</em><br/>
+<em>Head of Autonomy @ <a href="https://comma.ai" rel="noopener noreferrer" target="_blank">comma.ai</a></em></p>
+</div>
+      </article>
+      <a class="back-link article-end" href="../">← All blogs</a>
+    </main>
+  </div>
+</body>
+</html>

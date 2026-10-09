@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Bootstrapping Useful Robots",
+    "type": "Talk",
+    "series": "COMMA_CON 2025",
+    "url": "https://www.youtube.com/watch?v=wasiHPH0Fe8",
+    "published_at": "2025-12-16",
+    "date_label": "December 16, 2025",
+    "duration": "PT37M45S",
+    "source_title": "Bootstrapping Useful Robots | Harald Schaefer | COMMA_CON 2025",
+    "channel": "comma",
+    "channel_url": "https://www.youtube.com/@commaai",
+    "verified_at": "2026-10-09"
+  },
+  {
+    "title": "No hype, just works: How Comma reached 100M miles in autonomous driving",
+    "type": "Podcast",
+    "series": "This Week in Startups · E2011",
+    "url": "https://www.youtube.com/watch?v=1emwCJbe9y8",
+    "published_at": "2024-09-18",
+    "date_label": "September 18, 2024",
+    "duration": "PT45M49S",
+    "source_title": "No hype, just works: How Comma reached 100M miles in autonomous driving | E2011",
+    "channel": "This Week in Startups",
+    "channel_url": "https://www.youtube.com/@startups",
+    "verified_at": "2026-10-09"
+  },
+  {
+    "title": "Driving to Taco Bell with End-to-end ML",
+    "type": "Talk",
+    "series": "COMMA_CON 2023",
+    "url": "https://www.youtube.com/watch?v=cAWScxZuc0g",
+    "published_at": "2023-08-17",
+    "date_label": "August 17, 2023",
+    "duration": "PT39M10S",
+    "source_title": "Driving to Taco Bell with End-to-end ML | Harald Schäfer | COMMA_CON 2023",
+    "channel": "comma",
+    "channel_url": "https://www.youtube.com/@commaai",
+    "verified_at": "2026-10-09"
+  },
+  {
+    "title": "Building a Super Human Driving Agent",
+    "type": "Talk",
+    "series": "COMMA_CON 2021",
+    "url": "https://www.youtube.com/watch?v=tZgfDVGXdmk",
+    "published_at": "2021-08-13",
+    "date_label": "August 13, 2021",
+    "duration": "PT74M54S",
+    "source_title": "Building a Super Human Driving Agent | COMMA_CON",
+    "channel": "comma",
+    "channel_url": "https://www.youtube.com/@commaai",
+    "verified_at": "2026-10-09"
+  }
+]

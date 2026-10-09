@@ -1,0 +1,79 @@
+[
+  {
+    "name": "openpilot",
+    "url": "https://github.com/commaai/openpilot",
+    "description": "An open-source operating system for robotics that upgrades driver assistance in over 300 supported cars.",
+    "stars": 63846,
+    "language": "Python",
+    "fork": false,
+    "captured_at": "2026-10-09",
+    "owner": "commaai",
+    "owner_avatar": "assets/github/commaai.jpg"
+  },
+  {
+    "name": "laika",
+    "url": "https://github.com/commaai/laika",
+    "description": "A Python library for processing raw GNSS measurements into accurate position and velocity estimates.",
+    "stars": 723,
+    "language": "Python",
+    "fork": false,
+    "captured_at": "2026-10-09",
+    "owner": "commaai",
+    "owner_avatar": "assets/github/commaai.jpg"
+  },
+  {
+    "name": "miniray",
+    "url": "https://github.com/commaai/miniray",
+    "description": "A small Python library for distributing CPU and GPU tasks across hundreds of machines.",
+    "stars": 140,
+    "language": "Python",
+    "fork": false,
+    "captured_at": "2026-10-09",
+    "owner": "commaai",
+    "owner_avatar": "assets/github/commaai.jpg"
+  },
+  {
+    "name": "nograd",
+    "url": "https://github.com/haraschax/nograd",
+    "description": "Learning to play tic-tac-toe through mutation and selection, without gradients or a loss function.",
+    "stars": 107,
+    "language": "Python",
+    "fork": false,
+    "captured_at": "2026-10-09",
+    "owner": "haraschax",
+    "owner_avatar": "assets/github/haraschax.jpg"
+  },
+  {
+    "name": "PerplexingPuzzle",
+    "url": "https://github.com/haraschax/PerplexingPuzzle",
+    "description": "A digital version of the Asymptote puzzle, with tools to draw and check solutions.",
+    "stars": 31,
+    "language": "Jupyter Notebook",
+    "fork": false,
+    "captured_at": "2026-10-09",
+    "owner": "haraschax",
+    "owner_avatar": "assets/github/haraschax.jpg"
+  },
+  {
+    "name": "cliff-finder",
+    "url": "https://github.com/haraschax/cliff-finder",
+    "description": "Finding the world’s tallest, steepest cliffs using global elevation data and an interactive map.",
+    "stars": 21,
+    "language": "Python",
+    "fork": false,
+    "captured_at": "2026-10-09",
+    "owner": "haraschax",
+    "owner_avatar": "assets/github/haraschax.jpg"
+  },
+  {
+    "name": "underwaterviz",
+    "url": "https://github.com/haraschax/underwaterviz",
+    "description": "Tracking underwater visibility and tide conditions alongside an archive of camera snapshots.",
+    "stars": 7,
+    "language": "Python",
+    "fork": false,
+    "captured_at": "2026-10-09",
+    "owner": "haraschax",
+    "owner_avatar": "assets/github/haraschax.jpg"
+  }
+]
