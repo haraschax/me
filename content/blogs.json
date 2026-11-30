@@ -118,6 +118,22 @@
     "videos": 2
   },
   {
+    "title": "Robots need RL",
+    "slug": "robots-need-rl",
+    "date": "2023-12-18",
+    "date_label": "December 18, 2023",
+    "author": "Harald Schäfer",
+    "source": null,
+    "provenance": "user-provided",
+    "path": "blogs/robots-need-rl/index.html",
+    "description": "Why robots need reinforcement learning, and how it could improve steering control in openpilot.",
+    "article_text_sha256": "d8de4fc6a055c7843920d0f710544696d47fcaa9bbd047f351e4e2155aa5b95b",
+    "article_text_characters": 6039,
+    "assets": [],
+    "images": 0,
+    "videos": 0
+  },
+  {
     "title": "Development speed over everything",
     "slug": "dev-speed",
     "date": "2022-10-11",
