@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why robots need reinforcement learning, and how it could improve steering control in openpilot.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Robots need RL — harald&#x27;s little corner of the internet</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://www.haraschax.com/blogs/robots-need-rl/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../" aria-label="harald&#x27;s little corner of the internet home"><span class="site-name">harald&#x27;s little corner of the internet</span><span class="site-tagline">Let&#x27;s create life</span></a>
+      <nav aria-label="Main navigation"><a href="../../blogs/" aria-current="page">Blogs</a><a href="../../projects/">Projects</a><a href="../../pods-talks/">Pods/Talks</a><a class="nav-github" href="https://github.com/haraschax">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main" class="article-wrap">
+      <a class="back-link" href="../">← Blogs</a>
+      <article>
+        <header class="article-header">
+          <p class="post-meta">First draft <time datetime="2023-11-14">November 14, 2023</time></p>
+          <div class="article-title"><h1>Robots need RL</h1></div>
+          <p class="article-byline">Harald Schäfer</p>
+        </header>
+        <div class="article-body">
+<p>General purpose robots will change the world, just as general purpose computers did. Robots will do your dishes, they&#x27;ll fold your clothes, and they&#x27;ll cook your meals. In this blog I&#x27;ll explain why RL is needed to make good robots of any kind, including for ADAS, and how we are planning to ship it.</p>
+<h2>RL in a nutshell</h2>
+<p>Broadly speaking most successful ML systems use a simple recipe. You have a large dataset of inputs with corresponding outputs, a good loss function that tells you how far any output is from the correct output, and you train a model to minimize that loss so that it predicts those outputs. If the dataset is representative of the problem you are trying to solve, your model should be able to generically solve that problem. It turns out, as proven by recent LLM progress, that you can almost arbitrarily scale these models up and keep getting better results. As long as you have a good dataset and loss function, these methods scale shockingly well. This is standard supervised learning.</p>
+<p>Many problems, including most robotics problems lack these two critical things. They do not have representative datasets, and they do not have ground-truth outputs with a good loss function.</p>
+<h3>On-policy learning</h3>
+<p>Robotic agents need to be dynamic, you need fast closed-loop control do most robotic tasks. Your agent needs to react fast to changes in the environment. In these closed loop dynamic systems your agent&#x27;s actions also change the environment. This means a dataset that represents what your agent will encounter depends on your agent&#x27;s policy. For some simple problems you could try to gather data of all possible states, but for a problem with any type of temporal dynamics, this immediately becomes intractable.Even with only a few timesteps of history, the possible combinations of actions and environment states grows unbounded. So you need to train on data that is generated with your policy during training, this is on-policy learning. If you have a sufficiently good simulator this can be done in simulation, otherwise you need to generate data by letting your agent explore in the real world.</p>
+<h3>Reward function</h3>
+<p>The other critical ingredient to standard supervised learning is having a good ground-truth and loss function to evaluate how well your model is doing compared to the GT. Instead of this, for many problems we simply have a reward function that gives a signal about whether an agent is doing well. These reward functions are generally not differentiable, and often they depend on actions taken in the past not just the action your model is currently outputting during training. Understanding how we can make an agent act to do well on the reward function despite these limitations is what RL research is all about.</p>
+<h3>Intuition</h3>
+<p>Intuitively these concepts seem fundamental to learning, these are not arbitrary distinctions. Humans learn many things by demonstration, a teacher will show how to do something correctly and then students imitate them, this is similar to classical supervised learning. However, when we need to learn how to balance on a skateboard we are generally told &quot;just practice and build muscle memory&quot;, nobody tells you exactly how to twitch your muscles to not fall over. This second type of learning looks very similar to RL. Another interesting analogy in biology is that only higher mammals seem to have learned to be impressively dextrous. Reptiles, insects, and fish seem comparatively clumsy. Perhaps reinforcement learning is very difficult.</p>
+<h2>RL applied to openpilot</h2>
+<p>openpilot is a robotic agent. Applying torque to the steering wheel to achieve a certain driving trajectory is a robotic task that requires sophisticated closed-loop control. This closed-loop control is currently handled by classical control algorithms. Despite already being relatively complex, this system is still a source of many issues in openpilot. These algorithms make simple and incorrect assumptions about lag, noise, and linearity. As a result this control system introduces ping-pong, drift, turn-cutting, and more. An RL system can do better.</p>
+<h3>On-policy learning for openpilot</h3>
+<p>Models shipped in openpilot have been trained on-policy in a simulator for years. Training openpilot in the real-world is prohibitively expensive and impractical, so we train in a simulator. Training on-policy has been critical to making our system work end-to-end by mimicking human driving. We&#x27;ve explained how our on-policy training system works previously <a href="../end-to-end-lateral-planning/">here</a>, <a href="https://youtu.be/tZgfDVGXdmk?si=OnImiQ08FV14vCoP">here</a>, and <a href="https://youtu.be/cAWScxZuc0g?si=HQBvIHGcTj5eRC3p">here</a>.</p>
+<p>It&#x27;s important to understand that the models we have shipped are trained on-policy, but not with a reward function. It is still supervised learning.</p>
+<h3>Reward function for openpilot</h3>
+<p>Our current system trains a model to predict where a human would have driven in a noisy simulator, and we use a control system to try to achieve that trajectory. This control system consists of an MPC, PID controllers, and various models that model the steering responsive of the vehicle by learning parameters online. This classical control system minimizes jerk, and distance from the human path under a set of assumptions. Instead of the classical control algorithms, we can optimize for this same reward with RL. Doing this would remove complexity in our driving stack, and has the potential to perform much better. By training in a simulator that represents the controls noise (actuator noise, lag, road texture, etc...) we can create an agent that deals much better with the real world than our current controls.</p>
+<h3>Long term RL vision for openpilot</h3>
+<p>Rewarding closeness to the human driving trajectory works well in the short term in our current simulator. However, in the long-term there will almost certainly be a need to learn from the real world and use a better reward function. We have access to an incredible reward signal, user engagement and disengagements. A good ADAS system is one that users rarely disengage. Eventually we will build a system that learns from real world disengagements in the field and learns to satisfy the user, completely end-to-end.</p>
+        </div>
+      </article>
+      <a class="back-link article-end" href="../">← All blogs</a>
+    </main>
+  </div>
+</body>
+</html>
